@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>WeAreGala Admin</title>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%23a50025'/%3E%3Crect x='4' y='4' width='92' height='92' rx='20' fill='none' stroke='%23edb92e' stroke-width='4'/%3E%3Ctext x='50' y='63' font-family='Arial' font-size='35' font-weight='bold' text-anchor='middle' fill='%23ffdc70'%3EWG%3C/text%3E%3C/svg%3E">
+
+<style>
+:root{
+ color-scheme:only light;
+ --red:#a50025;
+ --gold:#edb92e;
+ --green:#168747;
+}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+html,body{
+ min-height:100%;
+ background:#f5f5f7!important;
+ color:#222!important;
+ color-scheme:only light!important;
+ font-family:Arial,Helvetica,sans-serif;
+ -webkit-text-size-adjust:100%;
+}
+button,input,select,textarea{
+ font:inherit;
+ color-scheme:only light!important;
+}
+button{
+ border:0;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+button:active{transform:scale(.98)}
+#login{
+ min-height:100vh;
+ min-height:100dvh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:linear-gradient(145deg,#ffe9ed,#fff,#fff4ce);
+}
+.login-card{
+ width:min(100%,370px);
+ background:#fff!important;
+ border:1px solid #eee;
+ border-radius:26px;
+ padding:30px 22px;
+ text-align:center;
+ box-shadow:0 15px 60px #65001415;
+}
+.logo{
+ width:88px;
+ height:88px;
+ border-radius:25px;
+ border:3px solid #edb92e;
+ background:linear-gradient(145deg,#780018,#c80030)!important;
+ color:#ffdc70!important;
+ font-size:32px;
+ font-weight:900;
+ display:grid;
+ place-items:center;
+ margin:0 auto 17px;
+}
+.stars{
+ color:#c59b20!important;
+ letter-spacing:4px;
+ margin-bottom:10px;
+}
+.brand{
+ color:#a50025!important;
+ font-size:31px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+.sub{
+ color:#777!important;
+ font-size:10px;
+ letter-spacing:2px;
+ margin:7px 0 20px;
+}
+input,select,textarea{
+ width:100%;
+ min-width:0;
+ padding:12px;
+ background:#fff!important;
+ color:#222!important;
+ -webkit-text-fill-color:#222!important;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:13px;
+ outline:none;
+}
+input::placeholder{
+ color:#999!important;
+ -webkit-text-fill-color:#999!important;
+}
+input:focus,select:focus{
+ border-color:#a50025;
+}
+.password-box{
+ position:relative;
+}
+#password{
+ padding:16px 46px 16px 14px;
+ font-size:16px;
+}
+.eye{
+ position:absolute;
+ right:5px;
+ top:50%;
+ transform:translateY(-50%);
+ width:40px;
+ height:40px;
+ display:grid;
+ place-items:center;
+ background:transparent!important;
+ color:#777!important;
+}
+.eye svg{
+ width:21px;
+ height:21px;
+}
+.btn{
+ padding:12px;
+ border-radius:10px;
+ background:#ededf1!important;
+ color:#222!important;
+ font-size:12px;
+ font-weight:bold;
+}
+.primary{
+ background:#a50025!important;
+ color:#fff!important;
+}
+.gold{
+ background:#edb92e!important;
+ color:#382500!important;
+}
+.danger{
+ background:#ffe9ed!important;
+ color:#b00025!important;
+}
+.login-btn{
+ width:100%;
+ margin-top:12px;
+ padding:15px;
+ font-size:14px;
+}
+#loginMessage{
+ min-height:20px;
+ margin-top:15px;
+ color:#a50025!important;
+ font-size:13px;
+ font-weight:bold;
+}
+.loader{
+ display:inline-block;
+ width:16px;
+ height:16px;
+ border:2px solid #ddd;
+ border-top-color:#a50025;
+ border-radius:50%;
+ vertical-align:middle;
+ margin-right:7px;
+ animation:spin .7s linear infinite;
+}
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+#app{
+ display:none;
+ max-width:950px;
+ margin:auto;
+ padding:15px 15px 95px;
+}
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:15px 0;
+}
+header .brand{font-size:27px}
+header .sub{margin:5px 0}
+.welcome{
+ background:#fff!important;
+ border:1px solid #eee;
+ border-radius:17px;
+ padding:18px;
+ margin:12px 0 20px;
+}
+.welcome h2{
+ font-size:20px;
+ color:#222!important;
+}
+.welcome p{
+ color:#777!important;
+ font-size:12px;
+ margin-top:7px;
+}
+.summary{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:15px;
+}
+.summary div{
+ background:#f5f5f7!important;
+ padding:13px;
+ border-radius:11px;
+}
+.summary strong{
+ display:block;
+ color:#a50025!important;
+ font-size:27px;
+}
+.summary small{
+ color:#777!important;
+ font-size:11px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.group{
+ background:#fff!important;
+ color:#222!important;
+ border:1px solid #e5e5e5;
+ border-radius:17px;
+ padding:18px;
+ text-align:left;
+ box-shadow:0 5px 20px #00000006;
+}
+.group-icon{
+ width:44px;
+ height:44px;
+ display:grid;
+ place-items:center;
+ background:#ffedf1!important;
+ color:#a50025!important;
+ border-radius:12px;
+ margin-bottom:13px;
+}
+.group-icon svg{
+ width:25px;
+ height:25px;
+}
+.group b{
+ display:block;
+ font-size:21px;
+ color:#a50025!important;
+}
+.group small{
+ display:block;
+ color:#666!important;
+ font-size:12px;
+ margin-top:7px;
+}
+.bar{
+ height:5px;
+ background:#eee!important;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:12px;
+}
+.bar span{
+ display:block;
+ height:100%;
+ background:#edb92e!important;
+}
+footer{
+ text-align:center;
+ padding:25px 0;
+ color:#999!important;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+/* RADYO */
+
+.radio{
+ position:fixed;
+ bottom:12px;
+ bottom:calc(12px + env(safe-area-inset-bottom));
+ left:50%;
+ transform:translateX(-50%);
+ width:min(94%,450px);
+ display:none;
+ align-items:center;
+ gap:12px;
+ background:#fff!important;
+ color:#222!important;
+ border:1px solid #eee;
+ border-radius:16px;
+ padding:10px 13px;
+ box-shadow:0 8px 35px #0002;
+ z-index:50;
+}
+.radio-icon{
+ width:42px;
+ height:42px;
+ flex-shrink:0;
+ background:#a50025!important;
+ color:#ffdc70!important;
+ display:grid;
+ place-items:center;
+ border-radius:12px;
+ font-size:23px;
+}
+.radio-info{
+ flex:1;
+ min-width:0;
+}
+.radio-info b{
+ display:block;
+ color:#a50025!important;
+ font-size:13px;
+}
+.radio-info small{
+ display:block;
+ color:#777!important;
+ font-size:10px;
+ margin-top:5px;
+}
+.radio-toggle{
+ width:40px;
+ height:40px;
+ background:#edb92e!important;
+ color:#382500!important;
+ border-radius:50%;
+ font-size:17px;
+}
+.equalizer{
+ display:flex;
+ align-items:center;
+ gap:3px;
+ height:23px;
+}
+.equalizer span{
+ width:3px;
+ height:7px;
+ background:#a50025;
+ border-radius:3px;
+}
+.radio.playing .equalizer span{
+ animation:equalize .8s infinite alternate;
+}
+.equalizer span:nth-child(2){animation-delay:.2s!important}
+.equalizer span:nth-child(3){animation-delay:.4s!important}
+.equalizer span:nth-child(4){animation-delay:.1s!important}
+@keyframes equalize{
+ from{height:5px}
+ to{height:22px}
+}
+
+/* POPUP */
+
+.overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ padding:9px;
+}
+.overlay.open{display:flex}
+.popup{
+ width:min(100%,700px);
+ max-height:94vh;
+ max-height:94dvh;
+ overflow:auto;
+ background:#fff!important;
+ color:#222!important;
+ border-radius:18px;
+}
+.popup-header{
+ position:sticky;
+ top:0;
+ z-index:5;
+ background:#a50025!important;
+ color:#fff!important;
+ padding:14px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.popup-header h2{
+ font-size:19px;
+ color:#fff!important;
+}
+.close{
+ width:33px;
+ height:33px;
+ background:#fff!important;
+ color:#a50025!important;
+ border-radius:8px;
+ font-size:22px;
+}
+.content{padding:12px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:6px;
+ margin-bottom:12px;
+}
+.stat{
+ text-align:center;
+ padding:12px 2px;
+ background:#f4f4f6!important;
+ border-radius:10px;
+}
+.stat strong{
+ display:block;
+ font-size:22px;
+ color:#222!important;
+}
+.stat small{
+ display:block;
+ font-size:10px;
+ color:#666!important;
+ margin-top:5px;
+}
+.stat:nth-child(2){
+ background:#e5f7ec!important;
+}
+.stat:nth-child(2) strong{
+ color:#168747!important;
+}
+.stat:nth-child(3){
+ background:#ffe9ed!important;
+}
+.stat:nth-child(3) strong{
+ color:#b00025!important;
+}
+.progress-label{
+ display:flex;
+ justify-content:space-between;
+ font-size:12px;
+ color:#777!important;
+ margin-bottom:6px;
+}
+.progress{
+ height:6px;
+ background:#eee!important;
+ border-radius:10px;
+ overflow:hidden;
+ margin-bottom:15px;
+}
+.progress span{
+ display:block;
+ height:100%;
+ background:#edb92e!important;
+}
+.date-row,.filters{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
+ margin-bottom:10px;
+}
+.add-row{
+ display:flex;
+ gap:7px;
+ margin-bottom:10px;
+}
+.add-row button{white-space:nowrap}
+table{
+ width:100%;
+ border-collapse:collapse;
+ table-layout:fixed;
+}
+th{
+ background:#f0f0f3!important;
+ color:#555!important;
+ padding:12px 4px;
+ font-size:11px;
+}
+td{
+ border-bottom:1px solid #eee;
+ padding:10px 4px;
+ text-align:center;
+ font-size:12px;
+ color:#222!important;
+}
+th:first-child,td:first-child{
+ width:49%;
+ text-align:left;
+ overflow-wrap:anywhere;
+}
+th:last-child{width:36px}
+.member-link{
+ color:#222!important;
+ text-decoration:none;
+ font-weight:bold;
+}
+.status{
+ width:100%;
+ max-width:130px;
+ border-radius:8px;
+ padding:10px 3px;
+ font-size:11px;
+ font-weight:bold;
+}
+.pending{
+ background:#ededf1!important;
+ color:#666!important;
+}
+.yes{
+ background:#dcf5e5!important;
+ color:#117b3d!important;
+}
+.no{
+ background:#ffe3e8!important;
+ color:#b00025!important;
+}
+.remove{
+ width:28px;
+ height:28px;
+ border-radius:7px;
+ background:#ffedf1!important;
+ color:#b00025!important;
+ font-size:19px;
+}
+.empty{
+ text-align:center;
+ color:#888!important;
+ font-size:12px;
+ padding:20px;
+}
+
+/* RAPOR SEÇİMİ */
+
+.report-panel{
+ margin-top:18px;
+ padding:13px;
+ border:1px solid #e8e8eb;
+ background:#fafafa!important;
+ border-radius:13px;
+}
+.report-title{
+ font-size:13px;
+ color:#a50025!important;
+ font-weight:900;
+ margin-bottom:12px;
+}
+.report-options{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
+}
+.report-option{
+ padding:12px 5px;
+ border:1px solid #ddd;
+ border-radius:9px;
+ background:#fff!important;
+ color:#555!important;
+ font-size:11px;
+ font-weight:bold;
+}
+.report-option.selected{
+ border-color:#a50025;
+ background:#a50025!important;
+ color:#fff!important;
+}
+#reportCount{
+ margin-top:10px;
+ font-size:11px;
+ color:#777!important;
+}
+.actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-top:12px;
+}
+.actions button{min-height:43px}
+.reset{
+ width:100%;
+ margin-top:12px;
+}
+.small-popup{
+ width:min(100%,430px);
+ max-height:90vh;
+ overflow:auto;
+ background:#fff!important;
+ color:#222!important;
+ border-radius:17px;
+ padding:17px;
+}
+.small-popup h3{
+ color:#a50025!important;
+ font-size:17px;
+ margin-bottom:13px;
+}
+.small-popup p{
+ font-size:13px;
+ line-height:1.6;
+}
+#confirmOverlay,#reportOverlay,#imageOverlay{
+ z-index:200;
+}
+#reportArea{min-height:250px}
+#previewImage{
+ width:100%;
+ max-height:65vh;
+ object-fit:contain;
+}
+#toast{
+ position:fixed;
+ bottom:90px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#222!important;
+ color:#fff!important;
+ padding:12px 17px;
+ border-radius:10px;
+ font-size:12px;
+ z-index:999;
+ display:none;
+ max-width:90%;
+ text-align:center;
+}
+@media(min-width:750px){
+ .grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+ }
+}
+@media(max-width:360px){
+ .content{padding:8px}
+ .stat strong{font-size:19px}
+ td{font-size:11px}
+}
+@media(prefers-color-scheme:dark){
+ html,body{
+  color-scheme:only light!important;
+  background:#f5f5f7!important;
+  color:#222!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GİRİŞ -->
+
+<div id="login">
+ <div class="login-card">
+
+  <div class="logo">WG</div>
+  <div class="stars">★★★★★</div>
+  <div class="brand">WeAreGala</div>
+  <div class="sub">YÖNETİCİ GİRİŞİ</div>
+
+  <div class="password-box">
+
+   <input
+    id="password"
+    type="password"
+    placeholder="Giriş şifresi"
+    autocomplete="off"
+    autocapitalize="none"
+    spellcheck="false"
+    onkeydown="if(event.key==='Enter')loginNow()">
+
+   <button
+    class="eye"
+    type="button"
+    id="eyeButton"
+    aria-label="Şifreyi göster"
+    onclick="togglePassword()">
+
+    <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.8">
+     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+     <circle cx="12" cy="12" r="3"/>
+    </svg>
+
+   </button>
+
+  </div>
+
+  <button
+   type="button"
+   id="loginButton"
+   class="btn primary login-btn"
+   onclick="loginNow()">
+   Giriş Yap
+  </button>
+
+  <div id="loginMessage"></div>
+
+  <footer>WEAREGALA ADMIN SYSTEM</footer>
+
+ </div>
+</div>
+
+<!-- ANA PANEL -->
+
+<div id="app">
+
+ <header>
+  <div>
+   <div class="brand">WeAreGala</div>
+   <div class="sub">YÖNETİCİ PANELİ</div>
+  </div>
+
+  <button class="btn danger" onclick="logout()">
+   Çıkış
+  </button>
+ </header>
+
+ <div class="welcome">
+  <h2>Hoş Geldiniz</h2>
+  <p>Kontrol etmek istediğiniz grubu seçin.</p>
+
+  <div class="summary">
+   <div>
+    <strong>4</strong>
+    <small>Aktif grup</small>
+   </div>
+   <div>
+    <strong id="allMembers">83</strong>
+    <small>Toplam grup üyeliği</small>
+   </div>
+  </div>
+ </div>
+
+ <div class="grid" id="groups"></div>
+
+ <footer>
+  ★★★★★<br><br>
+  WEAREGALA ADMIN
+ </footer>
+
+</div>
+
+<!-- MYDONOSE FM -->
+
+<audio id="radioAudio" preload="none"
+src="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_MYDONOSE128AAC.aac?/;stream.mp3">
+</audio>
+
+<div class="radio" id="radioPanel">
+
+ <div class="radio-icon">♫</div>
+
+ <div class="radio-info">
+  <b>MYDONOSE FM</b>
+  <small id="radioStatus">Canlı radyo</small>
+ </div>
+
+ <div class="equalizer">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+ </div>
+
+ <button
+  id="radioButton"
+  class="radio-toggle"
+  aria-label="Radyoyu oynat veya durdur"
+  onclick="toggleRadio()">▶</button>
+
+</div>
+
+<!-- GRUP PENCERESİ -->
+
+<div class="overlay" id="groupOverlay">
+ <div class="popup">
+
+  <div class="popup-header">
+   <h2 id="groupTitle"></h2>
+   <button class="close" onclick="closeGroup()">×</button>
+  </div>
+
+  <div class="content">
+
+   <div class="stats">
+
+    <div class="stat">
+     <strong id="total">0</strong>
+     <small>Toplam</small>
+    </div>
+
+    <div class="stat">
+     <strong id="done">0</strong>
+     <small>Yaptı</small>
+    </div>
+
+    <div class="stat">
+     <strong id="failed">0</strong>
+     <small>Yapmadı</small>
+    </div>
+
+    <div class="stat">
+     <strong id="pending">0</strong>
+     <small>Bekliyor</small>
+    </div>
+
+   </div>
+
+   <div class="progress-label">
+    <span>Katılım oranı</span>
+    <b id="percent">%0</b>
+   </div>
+
+   <div class="progress">
+    <span id="progress"></span>
+   </div>
+
+   <div class="date-row">
+    <input id="eventName" placeholder="Etkinlik adı">
+    <input id="eventDate" type="date">
+   </div>
+
+   <div class="add-row">
+    <input id="memberName" maxlength="16"
+    placeholder="@kullanıcıadı">
+
+    <button class="btn primary" onclick="addMember()">
+     + Üye Ekle
+    </button>
+   </div>
+
+   <div class="filters">
+
+    <input id="search" placeholder="Üye ara..."
+    oninput="renderGroup()">
+
+    <select id="filter" onchange="renderGroup()">
+     <option value="all">Tüm üyeler</option>
+     <option value="1">Yapanlar</option>
+     <option value="2">Yapmayanlar</option>
+     <option value="0">Bekleyenler</option>
+    </select>
+
+   </div>
+
+   <table>
+    <thead>
+     <tr>
+      <th>ÜYE</th>
+      <th>DURUM</th>
+      <th>SİL</th>
+     </tr>
+    </thead>
+
+    <tbody id="memberList"></tbody>
+   </table>
+
+   <div class="empty" id="empty"></div>
+
+   <!-- RAPOR AYARLARI -->
+
+   <div class="report-panel">
+
+    <div class="report-title">
+     RAPOR OLUŞTUR
+    </div>
+
+    <div class="report-options">
+
+     <button
+      class="report-option selected"
+      id="reportAll"
+      onclick="setReportMode('all')">
+      Tüm Üyeler
+     </button>
+
+     <button
+      class="report-option"
+      id="reportFailed"
+      onclick="setReportMode('failed')">
+      Sadece Yapmayanlar
+     </button>
+
+    </div>
+
+    <div id="reportCount"></div>
+
+    <div class="actions">
+
+     <button class="btn gold" onclick="saveImage()">
+      Görsel Kaydet
+     </button>
+
+     <button class="btn gold" onclick="shareImage()">
+      Görsel Paylaş
+     </button>
+
+     <button class="btn" onclick="copyReport()">
+      Yazıyı Kopyala
+     </button>
+
+     <button class="btn" onclick="shareText()">
+      Yazılı Paylaş
+     </button>
+
+    </div>
+
+    <button class="btn primary reset" onclick="shareX()">
+     𝕏 X'te Paylaş
+    </button>
+
+   </div>
+
+   <button class="btn danger reset" onclick="resetGroup()">
+    Kontrolleri Sıfırla
+   </button>
+
+  </div>
+ </div>
+</div>
+
+<!-- ONAY -->
+
+<div class="overlay" id="confirmOverlay">
+ <div class="small-popup">
+
+  <h3>İşlemi Onayla</h3>
+  <p id="confirmText"></p>
+
+  <div class="actions">
+
+   <button class="btn" onclick="hide('confirmOverlay')">
+    İptal
+   </button>
+
+   <button class="btn danger" id="confirmButton">
+    Onayla
+   </button>
+
+  </div>
+ </div>
+</div>
+
+<!-- YAZILI RAPOR -->
+
+<div class="overlay" id="reportOverlay">
+ <div class="small-popup">
+
+  <h3>Yazılı Rapor</h3>
+
+  <textarea id="reportArea" readonly></textarea>
+
+  <div class="actions">
+
+   <button class="btn gold" onclick="copyReport()">
+    Kopyala
+   </button>
+
+   <button class="btn" onclick="hide('reportOverlay')">
+    Kapat
+   </button>
+
+  </div>
+ </div>
+</div>
+
+<!-- GÖRSEL RAPOR -->
+
+<div class="overlay" id="imageOverlay">
+ <div class="small-popup">
+
+  <h3>WeAreGala Raporu</h3>
+
+  <img id="previewImage" alt="Grup raporu">
+
+  <p>Görsele uzun basarak da kaydedebilirsin.</p>
+
+  <div class="actions">
+
+   <button class="btn gold" onclick="downloadImage()">
+    Kaydet
+   </button>
+
+   <button class="btn" onclick="hide('imageOverlay')">
+    Kapat
+   </button>
+
+  </div>
+ </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- GİRİŞ VE RADYO -->
+
+<script>
+
+function togglePassword(){
+
+ var input=document.getElementById("password");
+ var eye=document.getElementById("eyeButton");
+
+ var visible=input.type==="password";
+
+ input.type=visible?"text":"password";
+
+ eye.setAttribute(
+  "aria-label",
+  visible?"Şifreyi gizle":"Şifreyi göster"
+ );
+
+ eye.innerHTML=visible?
+
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>':
+
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+}
+
+function startRadio(){
+
+ var audio=document.getElementById("radioAudio");
+
+ audio.volume=.35;
+
+ document.getElementById("radioStatus").textContent=
+ "Yayın hazırlanıyor...";
+
+ try{
+
+  var p=audio.play();
+
+  if(p&&p.catch){
+
+   p.catch(function(){
+
+    document.getElementById("radioStatus").textContent=
+    "Dinlemek için ▶ tuşuna bas";
+
+   });
+
+  }
+
+ }catch(e){
+
+  document.getElementById("radioStatus").textContent=
+  "Yayın başlatılamadı";
+
+ }
+
+}
+
+function toggleRadio(){
+
+ var audio=document.getElementById("radioAudio");
+
+ if(audio.paused){
+
+  startRadio();
+
+ }else{
+
+  audio.pause();
+
+ }
+
+}
+
+var radio=document.getElementById("radioAudio");
+
+radio.addEventListener("playing",function(){
+
+ document.getElementById("radioPanel").classList.add("playing");
+
+ document.getElementById("radioButton").textContent="Ⅱ";
+
+ document.getElementById("radioStatus").textContent=
+ "● CANLI YAYIN";
+
+});
+
+radio.addEventListener("pause",function(){
+
+ document.getElementById("radioPanel").classList.remove("playing");
+
+ document.getElementById("radioButton").textContent="▶";
+
+ document.getElementById("radioStatus").textContent=
+ "Radyo durduruldu";
+
+});
+
+radio.addEventListener("waiting",function(){
+
+ document.getElementById("radioStatus").textContent=
+ "Yayın yükleniyor...";
+
+});
+
+radio.addEventListener("error",function(){
+
+ document.getElementById("radioPanel").classList.remove("playing");
+
+ document.getElementById("radioButton").textContent="▶";
+
+ document.getElementById("radioStatus").textContent=
+ "Yayına ulaşılamadı";
+
+});
+
+function loginNow(){
+
+ var input=document.getElementById("password");
+
+ var message=document.getElementById("loginMessage");
+
+ var password=input.value.replace(/\s/g,"").toLowerCase();
+
+ if(password!=="wearegala"){
+
+  message.textContent="Şifre yanlış. Tekrar deneyin.";
+
+  input.focus();
+
+  return;
+
+ }
+
+ message.innerHTML=
+ '<span class="loader"></span>Sisteme giriliyor...';
+
+ document.getElementById("loginButton").disabled=true;
+
+ // Kullanıcı tıklaması sırasında radyoyu başlat.
+
+ startRadio();
+
+ setTimeout(function(){
+
+  document.getElementById("login").style.display="none";
+
+  document.getElementById("app").style.display="block";
+
+  document.getElementById("radioPanel").style.display="flex";
+
+  document.getElementById("loginButton").disabled=false;
+
+  message.textContent="";
+
+  input.value="";
+
+  if(input.type==="text")togglePassword();
+
+  if(typeof renderHome==="function")renderHome();
+
+ },700);
+
+}
+
+function logout(){
+
+ document.getElementById("radioAudio").pause();
+
+ document.getElementById("radioPanel").style.display="none";
+
+ document.getElementById("app").style.display="none";
+
+ document.getElementById("login").style.display="flex";
+
+ document.getElementById("password").value="";
+
+ document.getElementById("loginMessage").textContent="";
+
+ var overlays=document.querySelectorAll(".overlay");
+
+ for(var i=0;i<overlays.length;i++){
+
+  overlays[i].classList.remove("open");
+
+ }
+
+ document.body.style.overflow="";
+
+}
+
+</script>
+
+<!-- YÖNETİM SİSTEMİ -->
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const KEY="wearegala_admin_white_v1";
+
+const GROUPS=[
+
+ {id:"fav1",name:"FAV 1",icon:"heart"},
+
+ {id:"fav2",name:"FAV 2",icon:"heart"},
+
+ {id:"rt",name:"RT",icon:"repeat"},
+
+ {id:"ment",name:"MENT",icon:"comment"}
+
+];
+
+const MEMBERS={
+
+ fav1:[
+  "Mittelfeld75",
+  "PaTRon_uA1905",
+  "akdeniz34tmry",
+  "NoContextGSaray",
+  "gulaygulay531",
+  "m_r_yildiz",
+  "FATIH_BAS40",
+  "Terimoloji1905",
+  "yunus_pecenek2",
+  "ErdincGurcam",
+  "MKA_Selanik_",
+  "ismailbng",
+  "KARA_BELA_1905_",
+  "gala1905fans",
+  "icarditeminat",
+  "AliSamiyenMabed",
+  "sinyorsemih",
+  "ITurktunc",
+  "Cimbomluhelin_",
+  "gs_tayfa__1905",
+  "DoueGs1905",
+  "GalaQueen1905",
+  "_driesgala"
+ ],
+
+ fav2:[
+  "meki_022",
+  "ilyasACAR07",
+  "bozkurt_blent",
+  "Galaliones",
+  "orcunakcadogan",
+  "LiroySanefe",
+  "atavratboss",
+  "TaknKaplan8",
+  "_44ygt",
+  "Galatsaraykz",
+  "Messimia_",
+  "onlyosimhen45",
+  "Meriysas",
+  "CoelhooPaul",
+  "bafetimbihamdii",
+  "GalatalBirisi",
+  "moonpieces_",
+  "cimbomlu55065",
+  "batrakovkap_",
+  "atavratMateta",
+  "SENOR_THEO",
+  "mitt190535",
+  "galawser",
+  "pearl__Cem",
+  "Atadogaerkal",
+  "gurocak",
+  "selma_trz",
+  "gs__ask_1905",
+  "talksBZ",
+  "efsancim0"
+ ],
+
+ rt:[
+  "akdeniz34tmry",
+  "GalaKorkmaz",
+  "MuzoGS_",
+  "bozkurt_blent",
+  "gulaygulay531",
+  "m_r_yildiz",
+  "1GALATASARAY11",
+  "Terimoloji1905",
+  "seong_min05",
+  "Metinoktay31",
+  "MKA_Selanik_",
+  "ismailbng",
+  "gala1905fans",
+  "AliSamiyenMabed",
+  "Cimbomluhelin_",
+  "moonpieces_",
+  "Atadogaerkal",
+  "VforGALATASARAY",
+  "efsan010"
+ ],
+
+ ment:[
+  "NoContextGSaray",
+  "Terimoloji1905",
+  "Metinoktay31",
+  "AliSamiyenMabed",
+  "erenBney2",
+  "tekaslanorg_",
+  "cimbomlu55065",
+  "pearl__Cem",
+  "gurocak",
+  "selma_trz",
+  "melowzds"
+ ]
+
+};
+
+function today(){
+
+ const d=new Date();
+
+ return d.getFullYear()+"-"+
+ ("0"+(d.getMonth()+1)).slice(-2)+"-"+
+ ("0"+d.getDate()).slice(-2);
+
+}
+
+let data={};
+
+GROUPS.forEach(g=>{
+
+ data[g.id]={
+
+  eventName:g.name+" Etkinliği",
+
+  date:today(),
+
+  members:MEMBERS[g.id].map((name,i)=>({
+
+   id:g.id+"_"+i,
+
+   name:name,
+
+   status:0
+
+  }))
+
+ };
+
+});
+
+try{
+
+ const saved=JSON.parse(localStorage.getItem(KEY));
+
+ if(saved){
+
+  GROUPS.forEach(g=>{
+
+   if(saved[g.id]&&Array.isArray(saved[g.id].members)){
+
+    data[g.id]=saved[g.id];
+
+   }
+
+  });
+
+ }
+
+}catch(e){}
+
+let current=null;
+let toastTimer;
+let imageURL=null;
+let imageName="WeAreGala.png";
+let reportMode="all";
+
+function save(){
+
+ try{
+
+  localStorage.setItem(KEY,JSON.stringify(data));
+
+ }catch(e){
+
+  toast("Yerel kayıt yapılamadı.");
+
+ }
+
+}
+
+function toast(text){
+
+ $("toast").textContent=text;
+
+ $("toast").style.display="block";
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+
+  $("toast").style.display="none";
+
+ },2500);
+
+}
+
+function show(id){
+
+ $(id).classList.add("open");
+
+}
+
+function hide(id){
+
+ $(id).classList.remove("open");
+
+}
+
+function active(){
+
+ return data[current];
+
+}
+
+function group(){
+
+ return GROUPS.find(g=>g.id===current);
+
+}
+
+function stats(id){
+
+ const m=data[id].members;
+
+ const total=m.length;
+
+ const done=m.filter(x=>x.status===1).length;
+
+ const failed=m.filter(x=>x.status===2).length;
+
+ return{
+
+  total:total,
+
+  done:done,
+
+  failed:failed,
+
+  pending:total-done-failed,
+
+  percent:total?Math.round(done/total*100):0
+
+ };
+
+}
+
+function svgIcon(type){
+
+ const paths={
+
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+
+  repeat:'<path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
+
+  comment:'<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>'
+
+ };
+
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[type]+'</svg>';
+
+}
+
+function renderHome(){
+
+ $("groups").innerHTML="";
+
+ let all=0;
+
+ GROUPS.forEach(g=>{
+
+  const s=stats(g.id);
+
+  all+=s.total;
+
+  const card=document.createElement("button");
+
+  card.className="group";
+
+  card.innerHTML=
+
+   '<div class="group-icon">'+svgIcon(g.icon)+'</div>'+
+
+   '<b>'+g.name+'</b>'+
+
+   '<small>'+s.total+' üye</small>'+
+
+   '<div class="bar"><span style="width:'+
+
+   s.percent+'%"></span></div>'+
+
+   '<small>'+s.done+'/'+s.total+' tamamlandı</small>';
+
+  card.onclick=()=>openGroup(g.id);
+
+  $("groups").appendChild(card);
+
+ });
+
+ $("allMembers").textContent=all;
+
+}
+
+function openGroup(id){
+
+ current=id;
+
+ $("groupTitle").textContent=group().name+" Grubu";
+
+ $("eventName").value=active().eventName;
+
+ $("eventDate").value=active().date;
+
+ $("memberName").value="";
+
+ $("search").value="";
+
+ $("filter").value="all";
+
+ reportMode="all";
+
+ show("groupOverlay");
+
+ document.body.style.overflow="hidden";
+
+ renderGroup();
+
+}
+
+function closeGroup(){
+
+ hide("groupOverlay");
+
+ document.body.style.overflow="";
+
+ current=null;
+
+ renderHome();
+
+}
+
+$("eventName").oninput=function(){
+
+ if(current){
+
+  active().eventName=this.value;
+
+  save();
+
+ }
+
+};
+
+$("eventDate").oninput=function(){
+
+ if(current){
+
+  active().date=this.value;
+
+  save();
+
+ }
+
+};
+
+/* ÜYE EKLEME */
+
+function addMember(){
+
+ if(!current)return;
+
+ const name=$("memberName").value.trim().replace(/^@+/,"");
+
+ if(!/^[A-Za-z0-9_]{1,15}$/.test(name)){
+
+  toast("Geçerli bir X kullanıcı adı gir.");
+
+  return;
+
+ }
+
+ if(active().members.some(m=>
+
+  m.name.toLowerCase()===name.toLowerCase()
+
+ )){
+
+  toast("Bu üye zaten kayıtlı.");
+
+  return;
+
+ }
+
+ active().members.push({
+
+  id:Date.now().toString()+Math.random(),
+
+  name:name,
+
+  status:0
+
+ });
+
+ $("memberName").value="";
+
+ save();
+
+ renderGroup();
+
+ toast("Üye eklendi.");
+
+}
+
+$("memberName").onkeydown=function(e){
+
+ if(e.key==="Enter")addMember();
+
+};
+
+/* ÜYE ÇIKARMA */
+
+function confirmAction(text,callback){
+
+ $("confirmText").textContent=text;
+
+ $("confirmButton").onclick=function(){
+
+  hide("confirmOverlay");
+
+  callback();
+
+ };
+
+ show("confirmOverlay");
+
+}
+
+function removeMember(id){
+
+ const gid=current;
+
+ const member=data[gid].members.find(m=>m.id===id);
+
+ if(!member)return;
+
+ confirmAction("@"+member.name+" çıkarılsın mı?",()=>{
+
+  data[gid].members=data[gid].members.filter(m=>m.id!==id);
+
+  save();
+
+  renderGroup();
+
+  toast("Üye çıkarıldı.");
+
+ });
+
+}
+
+/* KONTROL */
+
+function cycleStatus(id){
+
+ const m=active().members.find(x=>x.id===id);
+
+ if(!m)return;
+
+ m.status=((m.status||0)+1)%3;
+
+ save();
+
+ renderGroup();
+
+}
+
+function statusLabel(v){
+
+ return v===1?"✓ Yaptı":v===2?"✕ Yapmadı":"– Bekliyor";
+
+}
+
+function renderGroup(){
+
+ if(!current)return;
+
+ const s=stats(current);
+
+ $("total").textContent=s.total;
+
+ $("done").textContent=s.done;
+
+ $("failed").textContent=s.failed;
+
+ $("pending").textContent=s.pending;
+
+ $("percent").textContent="%"+s.percent;
+
+ $("progress").style.width=s.percent+"%";
+
+ const q=$("search").value.toLowerCase().replace(/^@/,"");
+
+ const f=$("filter").value;
+
+ const members=active().members.filter(m=>
+
+  m.name.toLowerCase().includes(q)&&
+
+  (f==="all"||String(m.status||0)===f)
+
+ );
+
+ $("memberList").innerHTML="";
+
+ members.forEach(m=>{
+
+  const tr=document.createElement("tr");
+
+  const name=document.createElement("td");
+
+  const link=document.createElement("a");
+
+  link.className="member-link";
+
+  link.textContent="@"+m.name;
+
+  link.href="https://x.com/"+encodeURIComponent(m.name);
+
+  link.target="_blank";
+
+  link.rel="noopener noreferrer";
+
+  name.appendChild(link);
+
+  const status=document.createElement("td");
+
+  const b=document.createElement("button");
+
+  b.className="status "+(
+
+   m.status===1?"yes":m.status===2?"no":"pending"
+
+  );
+
+  b.textContent=statusLabel(m.status);
+
+  b.onclick=()=>cycleStatus(m.id);
+
+  status.appendChild(b);
+
+  const remove=document.createElement("td");
+
+  const del=document.createElement("button");
+
+  del.className="remove";
+
+  del.textContent="×";
+
+  del.setAttribute("aria-label",m.name+" üyeyi çıkar");
+
+  del.onclick=()=>removeMember(m.id);
+
+  remove.appendChild(del);
+
+  tr.appendChild(name);
+
+  tr.appendChild(status);
+
+  tr.appendChild(remove);
+
+  $("memberList").appendChild(tr);
+
+ });
+
+ $("empty").style.display=members.length?"none":"block";
+
+ $("empty").textContent="Üye bulunamadı.";
+
+ updateReportOptions();
+
+ renderHome();
+
+}
+
+function resetGroup(){
+
+ const gid=current;
+
+ confirmAction("Kontroller sıfırlansın mı? Üyeler silinmez.",()=>{
+
+  data[gid].members.forEach(m=>m.status=0);
+
+  data[gid].date=today();
+
+  $("eventDate").value=today();
+
+  save();
+
+  renderGroup();
+
+  toast("Kontroller sıfırlandı.");
+
+ });
+
+}
+
+/* RAPOR FİLTRESİ */
+
+function setReportMode(mode){
+
+ reportMode=mode;
+
+ updateReportOptions();
+
+}
+
+function reportMembers(){
+
+ if(!current)return [];
+
+ if(reportMode==="failed"){
+
+  return active().members.filter(m=>m.status===2);
+
+ }
+
+ return active().members;
+
+}
+
+function updateReportOptions(){
+
+ $("reportAll").classList.toggle(
+
+  "selected",reportMode==="all"
+
+ );
+
+ $("reportFailed").classList.toggle(
+
+  "selected",reportMode==="failed"
+
+ );
+
+ $("reportCount").textContent=
+
+ reportMembers().length+" üye rapora dahil edilecek.";
+
+}
+
+function formattedDate(){
+
+ return (active().date||today()).split("-").reverse().join(".");
+
+}
+
+/* YAZILI RAPOR */
+
+function reportText(){
+
+ const s=stats(current);
+
+ const members=reportMembers();
+
+ const failedOnly=reportMode==="failed";
+
+ return [
+
+  "❤️💛 WeAreGala",
+
+  group().name+" GRUBU",
+
+  failedOnly?"❌ YAPMAYAN ÜYELER":"KATILIM RAPORU",
+
+  "📅 "+formattedDate(),
+
+  active().eventName,
+
+  "━━━━━━━━━━━━━━",
+
+  ...(members.length?
+
+   members.map((m,i)=>
+
+    (i+1)+". @"+m.name+" "+
+
+    (m.status===1?"✅":m.status===2?"❌":"➖")
+
+   ):
+
+   [failedOnly?
+
+    "Yapmadı olarak işaretlenen üye yok.":
+
+    "Henüz üye yok."]
+
+  ),
+
+  "━━━━━━━━━━━━━━",
+
+  "Toplam: "+s.total,
+
+  "Yaptı: "+s.done,
+
+  "Yapmadı: "+s.failed,
+
+  "Bekliyor: "+s.pending,
+
+  "Katılım: %"+s.percent,
+
+  "#WeAreGala"
+
+ ].join("\n");
+
+}
+
+function showReport(text){
+
+ $("reportArea").value=text;
+
+ show("reportOverlay");
+
+ $("reportArea").focus();
+
+ $("reportArea").select();
+
+}
+
+async function copyReport(){
+
+ const text=reportText();
+
+ try{
+
+  await navigator.clipboard.writeText(text);
+
+  toast("Rapor kopyalandı.");
+
+ }catch(e){
+
+  showReport(text);
+
+  try{
+
+   if(document.execCommand("copy")){
+
+    toast("Rapor kopyalandı.");
+
+   }
+
+  }catch(err){}
+
+ }
+
+}
+
+async function shareText(){
+
+ const text=reportText();
+
+ if(navigator.share){
+
+  try{
+
+   await navigator.share({text:text});
+
+  }catch(e){
+
+   if(e.name!=="AbortError")showReport(text);
+
+  }
+
+ }else{
+
+  showReport(text);
+
+ }
+
+}
+
+function shareX(){
+
+ const text=reportText();
+
+ if(Array.from(text).length>280){
+
+  showReport(text);
+
+  toast("Raporu kopyalayıp X grubunda paylaş.");
+
+ }else{
+
+  window.open(
+
+   "https://twitter.com/intent/tweet?text="+
+
+   encodeURIComponent(text),
+
+   "_blank","noopener,noreferrer"
+
+  );
+
+ }
+
+}
+
+/* GÖRSEL RAPOR */
+
+function createReport(){
+
+ const s=stats(current);
+
+ const members=reportMembers();
+
+ const failedOnly=reportMode==="failed";
+
+ const canvas=document.createElement("canvas");
+
+ canvas.width=900;
+
+ canvas.height=450+Math.max(1,members.length)*54;
+
+ const ctx=canvas.getContext("2d");
+
+ const H=canvas.height;
+
+ ctx.fillStyle="#ffffff";
+
+ ctx.fillRect(0,0,900,H);
+
+ ctx.fillStyle="#a50025";
+
+ ctx.fillRect(0,0,900,245);
+
+ ctx.fillStyle="#edb92e";
+
+ ctx.fillRect(0,245,900,7);
+
+ function text(t,x,y,size,color,align,max){
+
+  ctx.font="bold "+size+"px Arial";
+
+  ctx.fillStyle=color;
+
+  ctx.textAlign=align||"left";
+
+  ctx.fillText(t,x,y,max||820);
+
+ }
+
+ text("★ ★ ★ ★ ★",450,40,24,"#ffdc70","center");
+
+ text("WeAreGala",450,95,46,"#ffffff","center");
+
+ text(group().name+" GRUBU",450,137,28,"#ffdc70","center");
+
+ text(
+
+  failedOnly?"YAPMAYAN ÜYELER":"KATILIM RAPORU",
+
+  450,170,22,"#ffffff","center"
+
+ );
+
+ text(active().eventName,450,203,19,"#ffffff","center");
+
+ text(formattedDate(),450,230,18,"#ffffff","center");
+
+ const cards=[
+
+  ["TOPLAM",s.total,"#222"],
+
+  ["YAPTI",s.done,"#168747"],
+
+  ["YAPMADI",s.failed,"#b00025"],
+
+  ["BEKLİYOR",s.pending,"#777"]
+
+ ];
+
+ cards.forEach((c,i)=>{
+
+  const x=35+i*210;
+
+  ctx.fillStyle="#f2f2f5";
+
+  ctx.fillRect(x,265,200,65);
+
+  text(String(c[1]),x+100,293,26,c[2],"center");
+
+  text(c[0],x+100,317,14,"#555","center");
+
+ });
+
+ ctx.fillStyle="#a50025";
+
+ ctx.fillRect(35,345,830,40);
+
+ text("ÜYE",55,372,19,"#fff");
+
+ text("DURUM",710,372,19,"#fff","center");
+
+ members.forEach((m,i)=>{
+
+  const y=385+i*54;
+
+  ctx.fillStyle=i%2?"#f4f4f6":"#ffffff";
+
+  ctx.fillRect(35,y,830,54);
+
+  text(
+
+   (i+1)+". @"+m.name,
+
+   55,y+35,22,"#222","left",480
+
+  );
+
+  text(
+
+   statusLabel(m.status),
+
+   710,y+35,21,
+
+   m.status===1?"#168747":
+
+   m.status===2?"#b00025":"#777",
+
+   "center",250
+
+  );
+
+ });
+
+ if(!members.length){
+
+  text(
+
+   failedOnly?
+
+   "Yapmadı olarak işaretlenen üye yok.":
+
+   "Henüz üye yok.",
+
+   450,420,20,"#777","center"
+
+  );
+
+ }
+
+ text("KATILIM %"+s.percent,450,H-20,23,"#a50025","center");
+
+ return canvas;
+
+}
+
+function getImage(){
+
+ return new Promise((resolve,reject)=>{
+
+  try{
+
+   createReport().toBlob(blob=>{
+
+    if(blob)resolve(blob);
+
+    else reject(new Error("Görsel oluşturulamadı"));
+
+   },"image/png");
+
+  }catch(e){
+
+   reject(e);
+
+  }
+
+ });
+
+}
+
+function preview(blob,filename){
+
+ if(imageURL)URL.revokeObjectURL(imageURL);
+
+ imageURL=URL.createObjectURL(blob);
+
+ imageName=filename;
+
+ $("previewImage").src=imageURL;
+
+ show("imageOverlay");
+
+}
+
+function downloadImage(){
+
+ if(!imageURL)return;
+
+ const a=document.createElement("a");
+
+ a.href=imageURL;
+
+ a.download=imageName;
+
+ document.body.appendChild(a);
+
+ a.click();
+
+ a.remove();
+
+}
+
+function reportFilename(){
+
+ return "WeAreGala-"+current+"-"+
+
+ (reportMode==="failed"?"Yapmayanlar":"TumUyeler")+
+
+ "-"+(active().date||today())+".png";
+
+}
+
+async function saveImage(){
+
+ try{
+
+  const filename=reportFilename();
+
+  const blob=await getImage();
+
+  preview(blob,filename);
+
+  downloadImage();
+
+ }catch(e){
+
+  toast("Görsel oluşturulamadı.");
+
+ }
+
+}
+
+async function shareImage(){
+
+ try{
+
+  const filename=reportFilename();
+
+  const blob=await getImage();
+
+  const file=new File([blob],filename,{
+
+   type:"image/png"
+
+  });
+
+  if(navigator.share&&navigator.canShare&&
+
+   navigator.canShare({files:[file]})){
+
+   try{
+
+    await navigator.share({
+
+     files:[file],
+
+     title:"WeAreGala"
+
+    });
+
+   }catch(e){
+
+    if(e.name!=="AbortError")preview(blob,filename);
+
+   }
+
+  }else{
+
+   preview(blob,filename);
+
+  }
+
+ }catch(e){
+
+  toast("Görsel paylaşımı desteklenmiyor.");
+
+ }
+
+}
+
+document.addEventListener("keydown",function(e){
+
+ if(e.key!=="Escape")return;
+
+ const overlays=[
+
+  "confirmOverlay",
+
+  "reportOverlay",
+
+  "imageOverlay"
+
+ ];
+
+ for(const id of overlays){
+
+  if($(id).classList.contains("open")){
+
+   hide(id);
+
+   return;
+
+  }
+
+ }
+
+ if(current)closeGroup();
+
+});
+
+renderHome();
+
+</script>
+
+</body>
+</html>
